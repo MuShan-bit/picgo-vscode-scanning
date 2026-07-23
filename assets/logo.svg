@@ -1,0 +1,16 @@
+<svg width="320" height="320" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">PicGo Markdown Scanner logo</title>
+  <desc id="desc">A markdown document, image frame, scanning beam, and upload arrow.</desc>
+  <rect width="320" height="320" rx="72" fill="#17181C"/>
+  <path d="M74 76C74 62.745 84.745 52 98 52H206L246 92V244C246 257.255 235.255 268 222 268H98C84.745 268 74 257.255 74 244V76Z" fill="#F8FAFC"/>
+  <path d="M206 52V84C206 88.418 209.582 92 214 92H246L206 52Z" fill="#DDE5EF"/>
+  <rect x="98" y="116" width="92" height="66" rx="10" fill="#E8F2FF" stroke="#2563EB" stroke-width="8"/>
+  <path d="M106 169L128 144L147 163L158 151L184 174H106Z" fill="#2563EB"/>
+  <circle cx="166" cy="137" r="8" fill="#34D399"/>
+  <path d="M98 210H178" stroke="#303844" stroke-width="12" stroke-linecap="round"/>
+  <path d="M98 236H210" stroke="#A5B4C6" stroke-width="12" stroke-linecap="round"/>
+  <path d="M55 96H265" stroke="#34D399" stroke-width="14" stroke-linecap="round"/>
+  <path d="M218 202V146" stroke="#2563EB" stroke-width="14" stroke-linecap="round"/>
+  <path d="M194 170L218 146L242 170" stroke="#2563EB" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M201 223H235" stroke="#2563EB" stroke-width="14" stroke-linecap="round"/>
+</svg>

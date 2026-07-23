@@ -1,0 +1,97 @@
+{
+  "name": "picgo-vscode-scanning",
+  "displayName": "PicGo Markdown Scanner",
+  "description": "Scan images referenced by the current Markdown or MDX file and upload them with PicGo Server.",
+  "version": "0.0.1",
+  "publisher": "mushan-bit",
+  "icon": "assets/logo.png",
+  "author": "MuShan-bit",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MuShan-bit/picgo-vscode-scanning.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MuShan-bit/picgo-vscode-scanning/issues"
+  },
+  "homepage": "https://github.com/MuShan-bit/picgo-vscode-scanning#readme",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "picgo",
+    "markdown",
+    "mdx",
+    "image",
+    "upload"
+  ],
+  "activationEvents": [
+    "onCommand:picgoMarkdownUploader.uploadCurrentFileImages"
+  ],
+  "main": "./dist/extension.js",
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "vitest run",
+    "package": "npm run compile"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "picgoMarkdownUploader.uploadCurrentFileImages",
+        "title": "PicGo: Upload Images in Current Markdown File",
+        "category": "PicGo"
+      }
+    ],
+    "configuration": {
+      "title": "PicGo Markdown Scanner",
+      "properties": {
+        "picgoMarkdownUploader.serverUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:36677",
+          "description": "PicGo-Server address. The extension posts to /upload on this server."
+        }
+      }
+    },
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "picgoMarkdownUploader.uploadCurrentFileImages"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "picgoMarkdownUploader.uploadCurrentFileImages",
+          "when": "resourceExtname == .md",
+          "group": "navigation"
+        },
+        {
+          "command": "picgoMarkdownUploader.uploadCurrentFileImages",
+          "when": "resourceExtname == .mdx",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "picgoMarkdownUploader.uploadCurrentFileImages",
+          "when": "resourceExtname == .md",
+          "group": "navigation"
+        },
+        {
+          "command": "picgoMarkdownUploader.uploadCurrentFileImages",
+          "when": "resourceExtname == .mdx",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.5.3",
+    "vitest": "^2.0.5"
+  }
+}

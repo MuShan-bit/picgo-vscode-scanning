@@ -22,7 +22,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
@@ -54,10 +54,12 @@ jobs:
           echo "vsix=${VSIX}" >> "${GITHUB_OUTPUT}"
 
       - name: Package VSIX
-        run: npx --yes @vscode/vsce package --out "${{ steps.meta.outputs.vsix }}"
+        run: |
+          npx --yes @vscode/vsce@4 --version
+          npx --yes @vscode/vsce@4 package --out "${{ steps.meta.outputs.vsix }}"
 
       - name: Publish to VS Code Marketplace (OIDC Trusted Publishing)
-        run: npx --yes @vscode/vsce publish --packagePath "${{ steps.meta.outputs.vsix }}" --oidc
+        run: npx --yes @vscode/vsce@4 publish --oidc --packagePath "${{ steps.meta.outputs.vsix }}"
 
       - name: Create or update GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')

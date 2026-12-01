@@ -5,8 +5,8 @@
 </p>
 
 <p align="center">
-  <a href="https://marketplace.visualstudio.com/items?itemName=mushan-bit.picgo-vscode-scanning"><img src="https://img.shields.io/visual-studio-marketplace/v/mushan-bit.picgo-vscode-scanning?label=VS%20Marketplace" alt="VS Code Marketplace 版本"></a>
-  <a href="https://marketplace.visualstudio.com/items?itemName=mushan-bit.picgo-vscode-scanning"><img src="https://img.shields.io/visual-studio-marketplace/i/mushan-bit.picgo-vscode-scanning?label=installs" alt="VS Code Marketplace 安装量"></a>
+  <a href="https://marketplace.visualstudio.com/items?itemName=mushan-bit.picgo-vscode-scanning"><img src="https://vsmarketplacebadges.dev/version-short/mushan-bit.picgo-vscode-scanning.svg?label=VS%20Marketplace" alt="VS Code Marketplace 版本"></a>
+  <a href="https://marketplace.visualstudio.com/items?itemName=mushan-bit.picgo-vscode-scanning"><img src="https://vsmarketplacebadges.dev/installs-short/mushan-bit.picgo-vscode-scanning.svg" alt="VS Code Marketplace 安装量"></a>
   <a href="https://github.com/MuShan-bit/picgo-vscode-scanning/releases"><img src="https://img.shields.io/github/v/release/MuShan-bit/picgo-vscode-scanning" alt="GitHub Release"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/github/license/MuShan-bit/picgo-vscode-scanning" alt="开源协议"></a>
 </p>

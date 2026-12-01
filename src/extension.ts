@@ -1,11 +1,11 @@
 import * as vscode from 'vscode';
 import { PicGoClient } from './picgoClient';
+import { resolveTargetMarkdownUri } from './targetUri';
 import { uploadMarkdownImages } from './uploadWorkflow';
 
 const COMMAND_UPLOAD_CURRENT_FILE = 'picgoMarkdownUploader.uploadCurrentFileImages';
 const CONFIG_SECTION = 'picgoMarkdownUploader';
 const CONFIG_SERVER_URL = 'serverUrl';
-const SUPPORTED_EXTENSIONS = new Set(['.md', '.mdx']);
 
 export function activate(context: vscode.ExtensionContext): void {
   context.subscriptions.push(
@@ -58,11 +58,16 @@ async function uploadImagesInCurrentMarkdownFile(uri?: vscode.Uri): Promise<void
 }
 
 async function resolveTargetDocument(uri?: vscode.Uri): Promise<vscode.TextDocument | undefined> {
-  const candidateUri = uri ?? vscode.window.activeTextEditor?.document.uri;
-  if (!candidateUri || candidateUri.scheme !== 'file') {
-    return undefined;
-  }
-  if (!SUPPORTED_EXTENSIONS.has(getLowerExtname(candidateUri.fsPath))) {
+  const allTabs = vscode.window.tabGroups.all.flatMap((group) => group.tabs);
+  const candidateUri = resolveTargetMarkdownUri<vscode.Uri>({
+    explicitUri: uri,
+    activeTextEditor: vscode.window.activeTextEditor,
+    activeTab: vscode.window.tabGroups.activeTabGroup.activeTab,
+    visibleTextEditors: vscode.window.visibleTextEditors,
+    openTextDocuments: vscode.workspace.textDocuments,
+    allTabs
+  });
+  if (!candidateUri) {
     return undefined;
   }
   return vscode.workspace.openTextDocument(candidateUri);
@@ -71,9 +76,4 @@ async function resolveTargetDocument(uri?: vscode.Uri): Promise<vscode.TextDocum
 function fullDocumentRange(document: vscode.TextDocument): vscode.Range {
   const lastLine = document.lineAt(document.lineCount - 1);
   return new vscode.Range(new vscode.Position(0, 0), lastLine.range.end);
-}
-
-function getLowerExtname(filePath: string): string {
-  const dotIndex = filePath.lastIndexOf('.');
-  return dotIndex === -1 ? '' : filePath.slice(dotIndex).toLowerCase();
 }

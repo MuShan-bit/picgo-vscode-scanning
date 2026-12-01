@@ -2,7 +2,7 @@
   "name": "picgo-vscode-scanning",
   "displayName": "PicGo Markdown Scanner",
   "description": "Scan images referenced by the current Markdown or MDX file and upload them with PicGo Server.",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "publisher": "mushan-bit",
   "icon": "assets/logo.png",
   "author": "MuShan-bit",
@@ -63,6 +63,18 @@
         }
       ],
       "editor/context": [
+        {
+          "command": "picgoMarkdownUploader.uploadCurrentFileImages",
+          "when": "resourceExtname == .md",
+          "group": "navigation"
+        },
+        {
+          "command": "picgoMarkdownUploader.uploadCurrentFileImages",
+          "when": "resourceExtname == .mdx",
+          "group": "navigation"
+        }
+      ],
+      "editor/title/context": [
         {
           "command": "picgoMarkdownUploader.uploadCurrentFileImages",
           "when": "resourceExtname == .md",

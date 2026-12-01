@@ -11,12 +11,17 @@
   <a href="./LICENSE"><img src="https://img.shields.io/github/license/MuShan-bit/picgo-vscode-scanning" alt="License"></a>
 </p>
 
+<p align="center">
+  <a href="./README.md">English</a> | <a href="./README.zh-CN.md">简体中文</a>
+</p>
+
 VS Code extension that scans the current `.md` or `.mdx` file, uploads all local image references to PicGo Server, and replaces those references with the uploaded URLs.
 
 ## Features
 
 - Command Palette command: `PicGo: Upload Images in Current Markdown File`
-- Editor and Explorer right-click menu entries for `.md` and `.mdx` files
+- Works in standard Text Editor, custom Markdown editors (such as Markdown Editor / custom preview editors), Diff editors, and Markdown Preview tabs
+- Editor, editor tab, and Explorer right-click menu entries for `.md` and `.mdx` files
 - Scans local image references in:
   - Markdown image syntax
   - Markdown reference definitions: `[logo]: ./logo.png`
